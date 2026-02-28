@@ -89,9 +89,7 @@ io.on("connection", (socket) => {
 
     socket.emit("cameraList", camerasData.cameras);
     socket.emit("gamepadConfig", gamepadConfig);
-    if(atem.connected){
-        socket.emit("atemState", getAtemState());
-    }
+    socket.emit("atemState", getAtemState());
 
     socket.on("selectCamera", (name) => {
         socketActiveCamera = cameras[name];

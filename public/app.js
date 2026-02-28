@@ -38,6 +38,7 @@ socket.on("cameraList", cams => {
         cameraSelect.appendChild(opt);
     });
     updatePresets(cams[0].name);
+    updatePanelStatus();
 });
 
 socket.on("gamepadConfig", config => {
