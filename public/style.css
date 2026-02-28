@@ -1,0 +1,319 @@
+:root {
+    --bg: #121212;
+    --panel: #1e1e1e;
+    --text: #e0e0e0;
+    --accent: #00aaff;
+    --live: #d32f2f;
+    --preview: #388e3c;
+    --border: #333;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.panel {
+    background: var(--panel);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    border: 1px solid var(--border);
+    width: 90vw;
+    max-width: 800px;
+    text-align: center;
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+/* Status colors for the panel */
+.panel.live { box-shadow: 0 0 20px var(--live); border-color: var(--live); }
+.panel.preview { box-shadow: 0 0 20px var(--preview); border-color: var(--preview); }
+
+h2, h3 { margin-top: 0; color: #fff; }
+
+.top-row {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+select, button {
+    background: #2a2a2a;
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+select:hover, button:hover { background: #3a3a3a; }
+
+#atem {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    background: #111;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.atem-box {
+    display: flex;
+    flex-direction: column;
+    width: 140px;
+}
+
+.atem-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.atem-display {
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    background: #222;
+}
+
+.atem-display.active {
+    background: #333;
+}
+
+#atem-program.active { color: #ff4444; border: 1px solid #ff4444; }
+#atem-preview.active { color: #44ff44; border: 1px solid #44ff44; }
+
+.atem-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#atem-cut, #atem-auto {
+    font-weight: bold;
+    height: 40px;
+    width: 80px;
+    padding: 0;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+#atem-cut {
+    background: #444;
+}
+#atem-cut:active { background: #222; }
+
+#atem-auto {
+    background: #0066cc;
+}
+#atem-auto:active { background: #004499; }
+
+#ptz-controls {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    margin: 40px 0;
+}
+
+#joystick {
+    width: 300px;
+    height: 300px;
+    background: #111;
+    border-radius: 50%;
+    position: relative;
+    border: 3px solid #333;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+    touch-action: none;
+}
+
+#stick {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle at 30% 30%, #444, #222);
+    border-radius: 50%;
+    position: absolute;
+    top: 110px; /* (300-80)/2 */
+    left: 110px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    border: 1px solid #555;
+    cursor: pointer;
+}
+
+#zoom-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    height: 300px;
+}
+
+#zoom-slider {
+    writing-mode: bt-lr; /* Vertical range for some browsers */
+    -webkit-appearance: slider-vertical;
+    width: 40px;
+    height: 100%;
+}
+
+.controls {
+    margin-bottom: 30px;
+}
+
+.controls input[type="range"] {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.presets {
+    margin-top: 20px;
+}
+
+#presetButtons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+#presetButtons button {
+    padding: 15px;
+    font-weight: bold;
+}
+
+/* --- PC MODE --- */
+.mode-pc #joystick {
+    width: 400px;
+    height: 400px;
+}
+.mode-pc #stick {
+    width: 100px;
+    height: 100px;
+    top: 150px; /* (400-100)/2 */
+    left: 150px;
+}
+.mode-pc #zoom-container {
+    height: 400px;
+}
+
+/* --- GAMEPAD MODE --- */
+.mode-gamepad #joystick { opacity: 0.3; filter: grayscale(1); pointer-events: none; }
+
+#gamepadInfo { margin-top: 20px; }
+
+.controller-view {
+    position: relative;
+    width: 600px;
+    height: 350px;
+    margin: 20px auto;
+    background: #1a1a1a;
+    border-radius: 60px;
+    border: 3px solid #333;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.5);
+    overflow: visible;
+}
+
+.controller-node {
+    position: absolute;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 11px;
+    color: #888;
+    min-width: 80px;
+    text-align: center;
+    transition: color 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* Specific styling for L2 / R2 Triggers */
+.pos-l2, .pos-r2 {
+    height: 60px; /* Make triggers taller */
+    justify-content: flex-end; /* Push label to top */
+    background: #222;
+    border-radius: 8px 8px 15px 15px;
+}
+
+.controller-node.active {
+    border-color: #00aaff;
+    color: #eee;
+}
+
+.node-label {
+    display: block;
+    font-weight: bold;
+    color: #444;
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.active .node-label { color: #00aaff; }
+
+.pos-l1 { top: 10px; left: 60px; }
+.pos-r1 { top: 10px; right: 60px; }
+.pos-l2 { top: -35px; left: 60px; }
+.pos-r2 { top: -35px; right: 60px; }
+
+.pos-dpad-u { top: 90px; left: 100px; }
+.pos-dpad-d { top: 170px; left: 100px; }
+.pos-dpad-l { top: 130px; left: 30px; }
+.pos-dpad-r { top: 130px; left: 170px; }
+
+.pos-face-u { top: 90px; right: 100px; }
+.pos-face-d { top: 170px; right: 100px; }
+.pos-face-l { top: 130px; right: 170px; }
+.pos-face-r { top: 130px; right: 30px; }
+
+.pos-lstick { bottom: 40px; left: 180px; width: 90px; height: 90px; border-radius: 50%; }
+.pos-rstick { bottom: 40px; right: 180px; width: 90px; height: 90px; border-radius: 50%; }
+
+.pos-share { top: 80px; left: 240px; min-width: 50px; }
+.pos-options { top: 80px; right: 240px; min-width: 50px; }
+
+.stick-base {
+    width: 40px;
+    height: 40px;
+    background: #111;
+    border-radius: 50%;
+    margin-top: 5px;
+    position: relative;
+    border: 1px solid #333;
+}
+
+.stick-dot {
+    width: 16px;
+    height: 16px;
+    background: #00aaff;
+    border-radius: 50%;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    box-shadow: 0 0 10px #00aaff;
+    transition: transform 0.05s linear;
+}
+
+/* Tablet Mode Responsive */
+@media (max-width: 700px) {
+    .panel { padding: 15px; }
+    #ptz-controls { gap: 20px; }
+    #joystick { width: 200px; height: 200px; }
+    #stick { width: 60px; height: 60px; top: 70px; left: 70px; }
+    #presetButtons { grid-template-columns: repeat(2, 1fr); }
+    .controller-view { transform: scale(0.6); transform-origin: top center; }
+}

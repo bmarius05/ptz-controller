@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VISCA PRO Controller</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="panel">
+
+    <h2>VISCA PRO</h2>
+
+    <div class="top-row">
+        <select id="cameraSelect"></select>
+        <select id="modeSelect">
+            <option value="tablet">Mode: Tablet</option>
+            <option value="pc">Mode: PC</option>
+            <option value="gamepad">Mode: Gamepad</option>
+        </select>
+        <select id="controllerSelect" style="display:none;">
+            <option value="ps">Layout: PS</option>
+            <option value="xbox">Layout: Xbox</option>
+        </select>
+    </div>
+
+    <div id="atem">
+        <div class="atem-box">
+            <span class="atem-label">Preview</span>
+            <div id="atem-preview" class="atem-display">---</div>
+        </div>
+        
+        <div class="atem-btns">
+            <button id="atem-cut">CUT</button>
+            <button id="atem-auto">AUTO</button>
+        </div>
+        
+        <div class="atem-box">
+            <span class="atem-label">Program</span>
+            <div id="atem-program" class="atem-display">---</div>
+        </div>
+    </div>
+
+    <div id="ptz-controls">
+        <div id="joystick">
+            <div id="stick"></div>
+        </div>
+        <div id="zoom-container">
+            <span class="atem-label" style="writing-mode: vertical-rl;">ZOOM</span>
+            <input type="range" id="zoom-slider" min="-7" max="7" step="1" value="0">
+        </div>
+    </div>
+
+
+    <div class="controls">
+        <label>Speed Limit (<span id="speedValue">24</span>)</label>
+        <input type="range" id="speedLimit" min="1" max="24" step="1" value="24">
+    </div>
+
+    <div class="presets">
+        <h3>Presets</h3>
+        <div id="presetButtons"></div>
+        <div id="gamepadInfo" style="display:none;">
+            <h3>Gamepad Layout</h3>
+            <div class="controller-view" id="controllerLayout">
+                <!-- Shoulder/Triggers -->
+                <div id="node-4" class="controller-node pos-l1"><span class="node-label">L1</span>---</div>
+                <div id="node-5" class="controller-node pos-r1"><span class="node-label">R1</span>---</div>
+                <div id="node-6" class="controller-node pos-l2"><span class="node-label">L2</span>---</div>
+                <div id="node-7" class="controller-node pos-r2"><span class="node-label">R2</span>---</div>
+
+                <!-- D-Pad -->
+                <div id="node-12" class="controller-node pos-dpad-u"><span class="node-label">UP</span>---</div>
+                <div id="node-13" class="controller-node pos-dpad-d"><span class="node-label">DOWN</span>---</div>
+                <div id="node-14" class="controller-node pos-dpad-l"><span class="node-label">LEFT</span>---</div>
+                <div id="node-15" class="controller-node pos-dpad-r"><span class="node-label">RIGHT</span>---</div>
+
+                <!-- Face Buttons -->
+                <div id="node-3" class="controller-node pos-face-u"><span class="node-label">Triangle</span>---</div>
+                <div id="node-0" class="controller-node pos-face-d"><span class="node-label">Cross</span>---</div>
+                <div id="node-2" class="controller-node pos-face-l"><span class="node-label">Square</span>---</div>
+                <div id="node-1" class="controller-node pos-face-r"><span class="node-label">Circle</span>---</div>
+
+                <!-- Sticks with Previews -->
+                <div id="node-ls" class="controller-node pos-lstick">
+                    <span class="node-label">L-STICK</span>
+                    <div class="stick-base">
+                        <div id="dot-ls" class="stick-dot"></div>
+                    </div>
+                </div>
+                <div id="node-rs" class="controller-node pos-rstick">
+                    <span class="node-label">R-STICK</span>
+                    <div class="stick-base">
+                        <div id="dot-rs" class="stick-dot"></div>
+                    </div>
+                </div>
+
+                <!-- Center -->
+                <div id="node-8" class="controller-node pos-share"><span class="node-label">Share</span>---</div>
+                <div id="node-9" class="controller-node pos-options"><span class="node-label">Options</span>---</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "_help": {
+    "info": "Această secțiune este doar pentru referință. JSON nu suportă comentarii standard.",
+    "availableActions": {
+      "presetRecall": "Apelează un preset. Necesită 'param' (numărul presetului, ex: 1).",
+      "atemCut": "Execută un CUT instantaneu pe ATEM.",
+      "atemFade": "Execută un AUTO transition (Fade) pe ATEM.",
+      "selectCameraByIndex": "Selectează camera după poziția în listă. Necesită 'param' (0 pentru prima cameră, 1 pentru a doua etc).",
+      "zoom": "Activează zoom-ul la o viteză fixă. Necesită 'param' ('in' sau 'out').",
+      "speedUp": "Crește limita de viteză PTZ cu 1.",
+      "speedDown": "Scade limita de viteză PTZ cu 1.",
+      "selectNextCamera": "Trece la următoarea cameră din listă (ciclic)."
+    }
+  },
+  "layouts": {
+    "xbox": {
+      "0": "A", "1": "B", "2": "X", "3": "Y",
+      "4": "LB", "5": "RB", "6": "LT", "7": "RT",
+      "8": "Back", "9": "Start", "10": "L3", "11": "R3",
+      "12": "D-Pad Up", "13": "D-Pad Down", "14": "D-Pad Left", "15": "D-Pad Right"
+    },
+    "ps": {
+      "0": "Cross", "1": "Circle", "2": "Square", "3": "Triangle",
+      "4": "L1", "5": "R1", "6": "L2", "7": "R2",
+      "8": "Share", "9": "Options", "10": "L3", "11": "R3",
+      "12": "D-Pad Up", "13": "D-Pad Down", "14": "D-Pad Left", "15": "D-Pad Right"
+    }
+  },
+  "mappings": {
+    "0": { "action": "atemCut", "label": "Cut" },
+    "3": { "action": "atemFade", "label": "Fade" },
+    "4": { "action": "selectCameraByIndex", "param": 0, "label": "Cam 1" },
+    "5": { "action": "selectCameraByIndex", "param": 1, "label": "Cam 2" },
+    "12": { "action": "presetRecall", "param": 1, "label": "Preset 1" },
+    "13": { "action": "presetRecall", "param": 2, "label": "Preset 2" },
+    "14": { "action": "presetRecall", "param": 3, "label": "Preset 3" },
+    "15": { "action": "presetRecall", "param": 4, "label": "Preset 4" }
+  },
+  "axes": {
+    "leftStick": { "x": 0, "y": 1, "action": "panTilt" },
+    "rightStick": { "y": 3, "action": "zoom" }
+  }
+}

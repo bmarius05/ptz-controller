@@ -1,0 +1,37 @@
+{
+  "atemIp": "192.168.20.92",
+  "cameras": [
+    {
+      "name": "Camera Laterala",
+      "ip": "192.168.20.3",
+      "atemId": 6,
+      "presets": [
+        { "n": 1, "label": "Central" },
+        { "n": 2, "label": "Semi" },
+        { "n": 3, "label": "Ansamblu" },
+        { "n": 4, "label": "Cor" },
+        { "n": 5, "label": "Pian" },
+        { "n": 6, "label": "Bazin" },
+        { "n": 7, "label": "Jos st" },
+        { "n": 8, "label": "D" },
+        { "n": 9, "label": "Jos dr" }
+      ]
+    },
+    {
+      "name": "Camera Centrala",
+      "ip": "192.168.20.4",
+      "atemId": 5,
+      "presets": [
+        { "n": 1, "label": "Central" },
+        { "n": 2, "label": "Semi" },
+        { "n": 3, "label": "Ansamblu" },
+        { "n": 4, "label": "Cor" },
+        { "n": 5, "label": "Pian" },
+        { "n": 6, "label": "Bazin" },
+        { "n": 7, "label": "Jos st" },
+        { "n": 8, "label": "Fata Wide" },
+        { "n": 9, "label": "Jos dr" }
+      ]
+    }
+  ]
+}
