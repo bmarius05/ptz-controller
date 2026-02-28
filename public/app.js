@@ -1,4 +1,59 @@
-const socket = io();
+// --- AUTHENTICATION ---
+const loginOverlay = document.getElementById("login-overlay");
+const pinInput = document.getElementById("pin-input");
+const loginBtn = document.getElementById("login-btn");
+const loginError = document.getElementById("login-error");
+const rememberMe = document.getElementById("remember-me");
+
+let socket;
+
+async function attemptLogin(pin, isAuto = false) {
+    try {
+        const res = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pin })
+        });
+        const data = await res.json();
+        if (data.success) {
+            if (rememberMe.checked) {
+                localStorage.setItem("visca_pin", pin);
+            } else {
+                localStorage.removeItem("visca_pin");
+            }
+            startApp(data.token);
+        } else if (!isAuto) {
+            loginError.style.display = "block";
+            pinInput.value = "";
+        }
+    } catch (e) {
+        console.error("Login error:", e);
+    }
+}
+
+loginBtn.onclick = () => attemptLogin(pinInput.value);
+pinInput.onkeypress = (e) => { if (e.key === "Enter") attemptLogin(pinInput.value); };
+
+// Auto-login if PIN is saved
+const savedPin = localStorage.getItem("visca_pin");
+if (savedPin) {
+    rememberMe.checked = true;
+    attemptLogin(savedPin, true);
+}
+
+function startApp(token) {
+    loginOverlay.style.display = "none";
+    document.body.classList.remove("not-authenticated");
+    
+    socket = io({
+        auth: { token }
+    });
+
+    setupSocketEvents();
+}
+
+// --- APP LOGIC ---
+
 const joystick = document.getElementById("joystick");
 const stick = document.getElementById("stick");
 const speedLimit = document.getElementById("speedLimit");
@@ -13,7 +68,6 @@ const zoomSlider = document.getElementById("zoom-slider");
 const speedValue = document.getElementById("speedValue");
 const presetContainer = document.getElementById("presetButtons");
 const gamepadInfo = document.getElementById("gamepadInfo");
-const mappingList = document.getElementById("mappingList");
 
 let active = false;
 let activeTouchId = null;
@@ -26,39 +80,39 @@ let gamepadConfig = null;
 let currentMode = "tablet";
 let lastAtemState = { programId: 0, previewId: 0 };
 
-// --- SOCKET EVENTS ---
-
-socket.on("cameraList", cams => {
-    camerasData = cams;
-    cameraSelect.innerHTML = "";
-    cams.forEach(cam => {
-        const opt = document.createElement("option");
-        opt.value = cam.name;
-        opt.textContent = cam.name;
-        cameraSelect.appendChild(opt);
+function setupSocketEvents() {
+    socket.on("cameraList", cams => {
+        camerasData = cams;
+        cameraSelect.innerHTML = "";
+        cams.forEach(cam => {
+            const opt = document.createElement("option");
+            opt.value = cam.name;
+            opt.textContent = cam.name;
+            cameraSelect.appendChild(opt);
+        });
+        updatePresets(cams[0].name);
+        updatePanelStatus();
     });
-    updatePresets(cams[0].name);
-    updatePanelStatus();
-});
 
-socket.on("gamepadConfig", config => {
-    gamepadConfig = config;
-    renderGamepadMappings();
-});
+    socket.on("gamepadConfig", config => {
+        gamepadConfig = config;
+        renderGamepadMappings();
+    });
 
-socket.on("atemState", (state) => {
-    lastAtemState = state;
-    atemProgram.textContent = state.program || "---";
-    atemPreview.textContent = state.preview || "---";
-    
-    if(state.programId > 0) atemProgram.classList.add("active");
-    else atemProgram.classList.remove("active");
-    
-    if(state.previewId > 0) atemPreview.classList.add("active");
-    else atemPreview.classList.remove("active");
+    socket.on("atemState", (state) => {
+        lastAtemState = state;
+        atemProgram.textContent = state.program || "---";
+        atemPreview.textContent = state.preview || "---";
+        
+        if(state.programId > 0) atemProgram.classList.add("active");
+        else atemProgram.classList.remove("active");
+        
+        if(state.previewId > 0) atemPreview.classList.add("active");
+        else atemPreview.classList.remove("active");
 
-    updatePanelStatus();
-});
+        updatePanelStatus();
+    });
+}
 
 // --- MODE HANDLING ---
 
@@ -130,6 +184,7 @@ let lastX = 0;
 let lastY = 0;
 
 function send(x, y, force = false) {
+    if (!socket) return;
     if (!force && Math.abs(x - lastX) < 0.02 && Math.abs(y - lastY) < 0.02) return;
     lastX = x; lastY = y;
     const now = Date.now();
@@ -143,6 +198,7 @@ let lastZoomSpeed = 0;
 let lastZoomSentTime = 0;
 
 function sendZoom(direction, speed = 0, force = false) {
+    if (!socket) return;
     if (!force && direction === lastZoomDir && speed === lastZoomSpeed && (Date.now() - lastZoomSentTime < SEND_INTERVAL)) return;
     
     lastZoomDir = direction;
@@ -238,6 +294,10 @@ let lastButtons = [];
 let lastZoomSent = 0;
 
 function gamepadLoop(){
+    if (!socket) {
+        requestAnimationFrame(gamepadLoop);
+        return;
+    }
     const gp = navigator.getGamepads()[0];
     if(gp && gamepadConfig){
         // Left Stick: Pan/Tilt
@@ -326,14 +386,13 @@ function updatePresets(cameraName) {
         const preset = cam.presets?.[i] || { n: i + 1, label: `Preset ${i + 1}` };
         const btn = document.createElement("button");
         btn.textContent = preset.label;
-        btn.onpointerdown = () => socket.emit("presetRecall", preset.n);
-        btn.oncontextmenu = (e) => { e.preventDefault(); socket.emit("presetSave", preset.n); };
+        btn.onpointerdown = () => { if(socket) socket.emit("presetRecall", preset.n); };
         presetContainer.appendChild(btn);
     }
 }
 
 cameraSelect.onchange = () => {
-    socket.emit("selectCamera", cameraSelect.value);
+    if(socket) socket.emit("selectCamera", cameraSelect.value);
     updatePresets(cameraSelect.value);
     updatePanelStatus();
 };
@@ -350,8 +409,8 @@ function updatePanelStatus() {
     }
 }
 
-atemCut.onpointerdown = () => socket.emit("atemCut");
-atemAuto.onpointerdown = () => socket.emit("atemAuto");
+atemCut.onpointerdown = () => { if(socket) socket.emit("atemCut"); };
+atemAuto.onpointerdown = () => { if(socket) socket.emit("atemAuto"); };
 
 zoomSlider.oninput = () => {
     const v = parseInt(zoomSlider.value);

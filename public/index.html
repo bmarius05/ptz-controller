@@ -8,6 +8,20 @@
 </head>
 <body>
 
+<div id="login-overlay">
+    <div class="login-box">
+        <h2>Authentication</h2>
+        <p>Please enter PIN to continue</p>
+        <input type="password" id="pin-input" placeholder="0000" maxlength="4" inputmode="numeric">
+        <div class="remember-me">
+            <input type="checkbox" id="remember-me">
+            <label for="remember-me">Remember Me</label>
+        </div>
+        <button id="login-btn">Login</button>
+        <p id="login-error" style="color: #ff4444; font-size: 12px; margin-top: 10px; display: none;">Invalid PIN</p>
+    </div>
+</div>
+
 <div class="panel">
 
     <h2>VISCA PRO</h2>

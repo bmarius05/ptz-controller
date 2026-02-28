@@ -5,10 +5,46 @@ const ViscaCamera = require("./visca");
 const camerasData = require("./cameras.json");
 const gamepadConfig = require("./gamepad.json");
 const { Atem } = require("atem-connection");
+const fs = require("fs");
+
+const AUTH_FILE = "./auth.json";
+let authConfig = { pin: "0000" };
+if (fs.existsSync(AUTH_FILE)) {
+    try {
+        authConfig = JSON.parse(fs.readFileSync(AUTH_FILE));
+    } catch (e) {
+        console.error("Error reading auth.json, resetting to default.");
+    }
+} else {
+    fs.writeFileSync(AUTH_FILE, JSON.stringify(authConfig, null, 2));
+}
 
 const app = express();
+app.use(express.json());
+
 const server = http.createServer(app);
 const io = new Server(server);
+
+// --- AUTH TOKEN ---
+const SECRET_TOKEN = "visca-secret-token-" + Math.random().toString(36).substring(7);
+
+app.post("/api/login", (req, res) => {
+    const { pin } = req.body;
+    if (pin === authConfig.pin) {
+        res.json({ success: true, token: SECRET_TOKEN });
+    } else {
+        res.status(401).json({ success: false, message: "Invalid PIN" });
+    }
+});
+
+// Middleware for Socket.io
+io.use((socket, next) => {
+    const token = socket.handshake.auth.token || socket.handshake.query.token;
+    if (token === SECRET_TOKEN) {
+        return next();
+    }
+    return next(new Error("Authentication error"));
+});
 
 // --- ATEM ---
 const ATEM_IP = camerasData.atemIp || "192.168.20.92";
