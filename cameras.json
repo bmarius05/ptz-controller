@@ -1,36 +1,36 @@
 {
-  "atemIp": "192.168.20.92",
+  "atemIp": "192.168.xxx.xxx",
   "cameras": [
     {
-      "name": "Camera Laterala",
-      "ip": "192.168.20.3",
+      "name": "Cam1",
+      "ip": "192.168.xxx.xxx",
       "atemId": 6,
       "presets": [
-        { "n": 1, "label": "Central" },
-        { "n": 2, "label": "Semi" },
-        { "n": 3, "label": "Ansamblu" },
-        { "n": 4, "label": "Cor" },
-        { "n": 5, "label": "Pian" },
-        { "n": 6, "label": "Bazin" },
-        { "n": 7, "label": "Jos st" },
-        { "n": 8, "label": "D" },
-        { "n": 9, "label": "Jos dr" }
+        { "n": 1, "label": "P1" },
+        { "n": 2, "label": "P2" },
+        { "n": 3, "label": "P3" },
+        { "n": 4, "label": "P4" },
+        { "n": 5, "label": "P5" },
+        { "n": 6, "label": "P6" },
+        { "n": 7, "label": "P7" },
+        { "n": 8, "label": "P8" },
+        { "n": 9, "label": "P9" }
       ]
     },
     {
-      "name": "Camera Centrala",
-      "ip": "192.168.20.4",
-      "atemId": 5,
+      "name": "Cam2",
+      "ip": "192.168.xxx.xxx",
+      "atemId": 6,
       "presets": [
-        { "n": 1, "label": "Central" },
-        { "n": 2, "label": "Semi" },
-        { "n": 3, "label": "Ansamblu" },
-        { "n": 4, "label": "Cor" },
-        { "n": 5, "label": "Pian" },
-        { "n": 6, "label": "Bazin" },
-        { "n": 7, "label": "Jos st" },
-        { "n": 8, "label": "Fata Wide" },
-        { "n": 9, "label": "Jos dr" }
+        { "n": 1, "label": "P1" },
+        { "n": 2, "label": "P2" },
+        { "n": 3, "label": "P3" },
+        { "n": 4, "label": "P4" },
+        { "n": 5, "label": "P5" },
+        { "n": 6, "label": "P6" },
+        { "n": 7, "label": "P7" },
+        { "n": 8, "label": "P8" },
+        { "n": 9, "label": "P9" }
       ]
     }
   ]
